@@ -1,6 +1,7 @@
 import React from 'react';
 import { useState } from 'react';
 import MyButton from './MyButton';
+import CustomLink from '../components/CustomLink';
 
 export function Welcome() {
   const [count, setCount] = useState(0);
@@ -11,6 +12,15 @@ export function Welcome() {
     number++;
     setCount(count + 1);
   }
+  const contactList = JSON.parse(localStorage && localStorage.getItem("myContacts"));
+
+  // const contactParentItem = document.getElementById('contactList');
+  // contactList.forEach((item) => {
+  //   const newDiv = document.createElement('div');
+  //   newDiv.classList.toggle('contact-card');
+  //   newDiv.textContent = item.name;
+  //   contactParentItem.appendChild(newDiv);
+  // })
 
   return (
     <div>
@@ -22,6 +32,26 @@ export function Welcome() {
       <br />
 
       <MyButton onClick={onClickHandler} />
+      <br />
+      <CustomLink to="/about">About Us</CustomLink>
+      <br />
+      <CustomLink to="/add-contact">Add contact</CustomLink>
+
+
+
+      <div id='contactList'>
+        {
+          contactList && contactList.map((item) => {
+            return (<>
+              <div classname='contact-card'>
+                {item.name}
+                <br />
+                {item.number}
+              </div>
+            </>)
+          })
+        }
+      </div>
 
     </div >
   );

@@ -1,7 +1,11 @@
 import React from "react";
+import { Link } from "react-router";
+import { useNavigate } from 'react-router';
+import CustomLink from '../components/CustomLink';
 
 export default function Form() {
     const [name, setName] = React.useState("");
+    const navigate = useNavigate();
 
     function addContact(e) {
         const contactsListJson = localStorage.getItem("myContacts") || '[]';
@@ -13,8 +17,10 @@ export default function Form() {
         contactListJs.push(newContact);
         localStorage.setItem("myContacts", JSON.stringify(contactListJs));
 
+        navigate('/');
+
     }
-    const onInputChange = (e)=>{
+    const onInputChange = (e) => {
         console.log(e.target.value);
         setName(e.target.value);
         // nameInput.value = e.target.value;
@@ -29,10 +35,12 @@ export default function Form() {
         <>
             <label for="name">Name (4 to 8 characters):</label>
 
-            <input type="text" id="name" name="name" required size="10" onChange={onInputChange}/>
+            <input type="text" id="name" name="name" required size="10" onChange={onInputChange} />
             <input id='addButton' class="styled" type="button" value="Add to contacts" onClick={addContact} />
             <br />
-            <input id='moveToHomeButton' class="styled" type="button" value="Move to Homepage" />
+            {/*CSS in JS*/}
+            <CustomLink to="/">Home</CustomLink>
+
         </>
     )
 };

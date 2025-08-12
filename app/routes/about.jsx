@@ -1,3 +1,4 @@
+import { Link } from "react-router";
 
 export function meta() {
   return [
@@ -11,6 +12,9 @@ export default function About() {
     <div>
       <h1>About Us</h1>
       <p>This is the About page.</p>
+
+      <br />
+      <Link to="/">Home</Link>
     </div>
   );
 }
