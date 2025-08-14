@@ -2,20 +2,25 @@ import React from "react";
 import { Link } from "react-router";
 import { useNavigate } from 'react-router';
 import CustomLink from '../components/CustomLink';
+import { useAppContext } from "../context/AppContext";
 
 export default function Form() {
     const [name, setName] = React.useState("");
     const navigate = useNavigate();
+    const { count } = useAppContext();
+    const { contacts, setContacts } = useAppContext();
 
     function addContact(e) {
-        const contactsListJson = localStorage.getItem("myContacts") || '[]';
-        console.log(contactsListJson);
-        console.log(contactsListJson);
-        const contactListJs = JSON.parse(contactsListJson);
-        console.log(contactListJs);
+        // const contactsListJson = localStorage.getItem("myContacts") || '[]';
+        // console.log(contactsListJson);
+        // console.log(contactsListJson);
+        // const contactListJs = JSON.parse(contactsListJson);
+        const contactsLsit = contacts;
+        console.log(contactsLsit);
         const newContact = { name: name, number: '123456789', initials: 'AB' }
-        contactListJs.push(newContact);
-        localStorage.setItem("myContacts", JSON.stringify(contactListJs));
+        contactsLsit.push(newContact);
+        // localStorage.setItem("myContacts", JSON.stringify(contactListJs));
+        setContacts(contactsLsit);
 
         navigate('/');
 
@@ -37,6 +42,9 @@ export default function Form() {
 
             <input type="text" id="name" name="name" required size="10" onChange={onInputChange} />
             <input id='addButton' class="styled" type="button" value="Add to contacts" onClick={addContact} />
+            <br />
+
+            <p>Count: {count}</p>
             <br />
             {/*CSS in JS*/}
             <CustomLink to="/">Home</CustomLink>

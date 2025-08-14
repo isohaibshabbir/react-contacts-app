@@ -1,18 +1,22 @@
-import React from 'react';
-import { useState } from 'react';
+import React, { useState } from 'react';
+import { useAppContext } from "../context/AppContext";
 import MyButton from './MyButton';
 import CustomLink from '../components/CustomLink';
 
 export function Welcome() {
-  const [count, setCount] = useState(0);
+  const { count, setCount } = useAppContext();
+  const { contacts } = useAppContext();
+  const [counter, setCounter] = useState(0);
   let number = 20;
 
   function onClickHandler() {
     console.log("Button clicked!");
     number++;
     setCount(count + 1);
+    setCounter(counter + 1);
   }
-  const contactList = JSON.parse(localStorage && localStorage.getItem("myContacts"));
+  const contactList = contacts || [];
+
 
   // const contactParentItem = document.getElementById('contactList');
   // contactList.forEach((item) => {
@@ -29,6 +33,7 @@ export function Welcome() {
       </h1>
       <p> This is my first react app, where I am going to create contacts page</p>
       <p> Number: {number} <br />Count: {count}</p>
+      <p> <br />Counter: {counter}</p>
       <br />
 
       <MyButton onClick={onClickHandler} />
