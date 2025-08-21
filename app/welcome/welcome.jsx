@@ -1,12 +1,22 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useAppContext } from "../context/AppContext";
 import MyButton from './MyButton';
 import CustomLink from '../components/CustomLink';
 
 export function Welcome() {
   const { count, setCount } = useAppContext();
-  const { contacts } = useAppContext();
+  // const { contacts } = useAppContext();
   const [counter, setCounter] = useState(0);
+  const [contacts, setContacts] = useState([]);
+
+  useEffect(() => {
+    getContacts();
+  }, [])
+
+  useEffect(() => {
+    console.log('Count Changed', count);
+  }, [count])
+
   let number = 20;
 
   function onClickHandler() {
@@ -18,6 +28,15 @@ export function Welcome() {
   const contactList = contacts || [];
 
 
+  const getContacts = () => {
+    fetch('http://localhost:3000/contacts')
+      .then(response => response.json())
+      .then(data => {
+        console.log(data); 
+        setContacts(data);
+      })
+      .catch(error => console.error('Error:', error));
+  }
   // const contactParentItem = document.getElementById('contactList');
   // contactList.forEach((item) => {
   //   const newDiv = document.createElement('div');

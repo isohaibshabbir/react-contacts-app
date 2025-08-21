@@ -10,6 +10,28 @@ export default function Form() {
     const { count } = useAppContext();
     const { contacts, setContacts } = useAppContext();
 
+
+    const createItem = async (newItem) => {
+        try {
+            const response = await fetch('http://localhost:3000/contacts/add', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(newItem),
+            });
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+            const allContacts = await response.json();
+            // Update state to include the new item
+            // setData(prevData => [...prevData, createdItem]);
+            console.log(allContacts);
+        } catch (error) {
+            console.error('Error creating item:', error);
+        }
+    };
+
     function addContact(e) {
         // const contactsListJson = localStorage.getItem("myContacts") || '[]';
         // console.log(contactsListJson);
@@ -18,9 +40,11 @@ export default function Form() {
         const contactsLsit = contacts;
         console.log(contactsLsit);
         const newContact = { name: name, number: '123456789', initials: 'AB' }
-        contactsLsit.push(newContact);
+        // contactsLsit.push(newContact);
         // localStorage.setItem("myContacts", JSON.stringify(contactListJs));
-        setContacts(contactsLsit);
+        // setContacts(contactsLsit);
+
+        createItem(newContact);
 
         navigate('/');
 
